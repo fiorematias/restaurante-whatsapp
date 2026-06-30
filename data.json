@@ -1,0 +1,50 @@
+{
+  "perfil": {
+    "nombre": "Comidas Lo de Fiore",
+    "foto": "/uploads/1782536559396.jpg",
+    "whatsapp": "5491123866888",
+    "cvu": "123143546543142345",
+    "alias": "lodefiore.mp",
+    "instagram": "Instagram ",
+    "facebook": "Facebook ",
+    "portada": "/uploads/1782536455288.jpg"
+  },
+  "mediosPago": [
+    "Efectivo",
+    "Mercado Pago",
+    "Transferencia Bancaria"
+  ],
+  "productos": [
+    {
+      "id": 1782535440127,
+      "nombre": "Pizza doble mozzarella 🔥",
+      "precio": 12000,
+      "descripcion": "Queso mozzarella 🇦🇷",
+      "foto": "/uploads/1782535440030.jpg"
+    },
+    {
+      "id": 1782536918038,
+      "nombre": "Comida",
+      "precio": 12000,
+      "descripcion": "Rico",
+      "foto": "/uploads/1782536917802.jpg",
+      "categoria": "Otros"
+    },
+    {
+      "id": 1782575521182,
+      "nombre": "Empanadas ",
+      "precio": 15000,
+      "descripcion": "Carne y pollo",
+      "categoria": "Hamburguesas",
+      "foto": "/uploads/1782575521042.jpg"
+    },
+    {
+      "id": 1782575622965,
+      "nombre": "Burguér ",
+      "precio": 20000,
+      "descripcion": "Cheddar",
+      "categoria": "Hamburguesas",
+      "foto": "/uploads/1782575613492.jpg"
+    }
+  ]
+}

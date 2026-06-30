@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Gourmet Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .glass {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Efecto de brillo de estrellas campeonas */
+        .glow-gold {
+            text-shadow: 0 0 12px rgba(234, 179, 8, 0.8);
+        }
+        .bg-campeon {
+            background: linear-gradient(135deg, rgba(14, 116, 144, 0.2) 0%, rgba(15, 23, 42, 0.8) 50%, rgba(2, 132, 199, 0.2) 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased pb-32">
+
+    <!-- PORTADA -->
+    <div class="relative h-48 w-full overflow-hidden bg-slate-900">
+        <img id="img-portada" src="" class="h-full w-full object-cover opacity-60">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+        
+        <!-- Redes Sociales Flotantes -->
+        <div class="absolute top-4 right-4 flex gap-2 z-10">
+            <a id="link-ig" href="#" target="_blank" class="w-9 h-9 rounded-full glass border border-slate-700/50 flex items-center justify-center text-slate-300 hover:text-pink-500 transition-all hidden">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a id="link-fb" href="#" target="_blank" class="w-9 h-9 rounded-full glass border border-slate-700/50 flex items-center justify-center text-slate-300 hover:text-blue-500 transition-all hidden">
+                <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- CABECERA (PERFIL) -->
+    <div class="px-4 -mt-14 relative z-10 max-w-xl mx-auto">
+        <div class="flex items-end gap-3 mb-4">
+            <img id="img-perfil" src="" class="w-24 h-24 object-cover rounded-2xl border-4 border-slate-950 shadow-2xl bg-slate-900">
+            <div class="pb-1">
+                <h1 id="txt-nombre" class="text-xl font-black text-white tracking-tight">Cargando...</h1>
+                <p class="text-xs text-emerald-400 font-medium flex items-center gap-1 mt-0.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Abierto • Pedidos por WhatsApp
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANNER PROFESIONAL SELECCIÓN ARGENTINA (CAMPEONES DEL MUNDO) -->
+    <div class="px-4 mb-6 max-w-xl mx-auto">
+        <div class="bg-campeon border border-sky-500/20 rounded-2xl p-4 flex flex-col items-center justify-center text-center relative overflow-hidden shadow-xl shadow-sky-950/20">
+            <!-- Rayas sutiles albicelestes de fondo -->
+            <div class="absolute inset-0 opacity-5 flex justify-between pointer-events-none">
+                <div class="w-1/4 h-full bg-sky-400"></div>
+                <div class="w-1/4 h-full bg-white"></div>
+                <div class="w-1/4 h-full bg-sky-400"></div>
+            </div>
+            
+            <!-- Tres Estrellas Doradas Gigantes -->
+            <div class="flex gap-2 mb-1.5 text-amber-400 z-10">
+                <i data-lucide="star" class="w-5 h-5 fill-amber-400 glow-gold"></i>
+                <i data-lucide="star" class="w-6 h-6 fill-amber-400 glow-gold -mt-1"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-amber-400 glow-gold"></i>
+            </div>
+            <p class="text-[10px] uppercase tracking-[0.2em] font-black text-sky-400">Sabor de Selección</p>
+            <h2 class="text-sm font-extrabold text-slate-100 tracking-tight mt-0.5">
+                ¡Bienvenidos a la cuna de los mejores pedidos!
+            </h2>
+        </div>
+    </div>
+
+    <!-- BARRA DE CATEGORÍAS -->
+    <div class="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-md border-b border-slate-900/80 py-3 mb-6">
+        <div id="lista-categorias" class="flex gap-2 overflow-x-auto px-4 no-scrollbar max-w-xl mx-auto"></div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL DE PLATOS -->
+    <main class="px-4 space-y-8 max-w-xl mx-auto" id="contenedor-menu"></main>
+
+    <!-- DETALLES DE ENTREGA -->
+    <section class="mt-12 px-4 max-w-xl mx-auto">
+        <div class="glass border border-slate-800/80 rounded-3xl p-5 shadow-2xl space-y-4">
+            <h3 class="font-extrabold text-base text-white flex items-center gap-2 border-b border-slate-800 pb-3">
+                <i data-lucide="truck" class="text-amber-500 w-5 h-5"></i> Detalles de la Entrega
+            </h3>
+            
+            <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                <button type="button" id="btn-delivery" onclick="setMetodo('delivery')" class="py-2.5 rounded-lg text-xs font-bold transition-all bg-amber-600 text-white shadow-lg">
+                    Envío a Domicilio
+                </button>
+                <button type="button" id="btn-retiro" onclick="setMetodo('retiro')" class="py-2.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-slate-200">
+                    Retiro en Local
+                </button>
+            </div>
+
+            <div class="space-y-3 text-sm">
+                <input type="text" id="order-nombre" placeholder="Tu Nombre Completo" class="w-full bg-slate-950/60 border border-slate-800 p-3 rounded-xl text-white focus:outline-none focus:border-amber-500 transition-all text-xs">
+                
+                <div id="campos-direccion" class="space-y-3">
+                    <input type="text" id="order-direccion" placeholder="Dirección de entrega (Calle y número)" class="w-full bg-slate-950/60 border border-slate-800 p-3 rounded-xl text-white focus:outline-none focus:border-amber-500 transition-all text-xs">
+                    <input type="text" id="order-detalles" placeholder="Entre calles / Indicaciones del delivery" class="w-full bg-slate-950/60 border border-slate-800 p-3 rounded-xl text-white focus:outline-none focus:border-amber-500 transition-all text-xs">
+                </div>
+
+                <div class="space-y-1">
+                    <label class="block text-xs text-slate-400 font-medium px-1">Método de Pago preferido:</label>
+                    <select id="order-pago" class="w-full bg-slate-950/60 border border-slate-800 p-3 rounded-xl text-slate-200 focus:outline-none focus:border-amber-500 transition-all text-xs"></select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARRITO FLOTANTE -->
+    <div id="carrito-flotante" class="fixed bottom-4 left-4 right-4 z-50 max-w-xl mx-auto transform translate-y-24 opacity-0 transition-all duration-500 pointer-events-none">
+        <button onclick="abrirModalCarrito()" class="w-full bg-gradient-to-r from-amber-600 to-amber-500 text-white p-4 rounded-2xl font-black shadow-[0_8px_30px_rgb(217,119,6,0.3)] flex items-center justify-between pointer-events-auto">
+            <div class="flex items-center gap-2.5">
+                <div class="bg-amber-950/50 w-8 h-8 rounded-lg flex items-center justify-center border border-amber-400/20">
+                    <span id="carro-cantidad" class="text-xs text-amber-400 font-bold">0</span>
+                </div>
+                <div class="text-left">
+                    <p class="text-xs text-amber-100 font-medium">Ver mi carrito</p>
+                    <p class="text-[10px] text-amber-200/70">Revisar productos elegidos</p>
+                </div>
+            </div>
+            <div class="text-right flex items-center gap-1 text-base tracking-tight font-extrabold">
+                <span>Total:</span>
+                <span id="carro-total">$0</span>
+                <i data-lucide="shopping-bag" class="w-4 h-4 ml-1 opacity-80"></i>
+            </div>
+        </button>
+    </div>
+
+    <!-- POP-UP / MODAL: DETALLES DEL CARRITO -->
+    <div id="modal-carrito" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+        <div class="bg-slate-900 border-t sm:border border-slate-800 p-6 rounded-t-3xl sm:rounded-3xl w-full max-w-md space-y-4 max-h-[85vh] overflow-y-auto flex flex-col">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3 flex-shrink-0">
+                <h3 class="font-black text-lg text-white flex items-center gap-2">
+                    <i data-lucide="shopping-cart" class="text-amber-500"></i> Tu Pedido
+                </h3>
+                <button onclick="cerrarModalCarrito()" class="text-slate-400 hover:text-white p-1 bg-slate-800 rounded-full"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            
+            <div id="carrito-detalles-lista" class="space-y-3 flex-1 overflow-y-auto pr-1 my-2"></div>
+
+            <div class="border-t border-slate-800 pt-4 space-y-3 flex-shrink-0">
+                <div class="flex justify-between text-sm">
+                    <span class="text-slate-400">Subtotal</span>
+                    <span id="modal-subtotal" class="font-bold text-white">$0</span>
+                </div>
+                <div class="flex justify-between text-base border-b border-slate-800 pb-3">
+                    <span class="font-bold text-white">Total definitivo</span>
+                    <span id="modal-total" class="font-black text-amber-400 text-lg">$0</span>
+                </div>
+                
+                <button onclick="enviarPedido()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white p-4 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50">
+                    <i data-lucide="send" class="w-4 h-4"></i> Confirmar y Enviar por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let tiendaDatos = {};
+        let carrito = {};
+        let metodoEntrega = 'delivery';
+
+        async function inicializar() {
+            const res = await fetch('/api/datos');
+            tiendaDatos = await res.json();
+
+            document.getElementById('txt-nombre').innerText = tiendaDatos.perfil.nombre;
+            document.getElementById('img-perfil').src = tiendaDatos.perfil.foto;
+            document.getElementById('img-portada').src = tiendaDatos.perfil.portada;
+
+            if (tiendaDatos.perfil.instagram) {
+                document.getElementById('link-ig').href = tiendaDatos.perfil.instagram;
+                document.getElementById('link-ig').classList.remove('hidden');
+            }
+            if (tiendaDatos.perfil.facebook) {
+                document.getElementById('link-fb').href = tiendaDatos.perfil.facebook;
+                document.getElementById('link-fb').classList.remove('hidden');
+            }
+
+            const selectPago = document.getElementById('order-pago');
+            selectPago.innerHTML = tiendaDatos.mediosPago.map(m => `<option value="${m}">${m}</option>`).join('');
+
+            procesarYRenderizarMenu();
+        }
+
+        function procesarYRenderizarMenu() {
+            const productos = tiendaDatos.productos || [];
+            // Cambiar dinámicamente "Otros" a "Menú" si existiera en base de datos anterior
+            productos.forEach(p => { if(!p.categoria || p.categoria === 'Otros') p.categoria = 'Menú'; });
+            
+            const categoriasUnicas = [...new Set(productos.map(p => p.categoria))];
+            
+            const barraCategorias = document.getElementById('lista-categorias');
+            barraCategorias.innerHTML = categoriasUnicas.map((cat, i) => `
+                <a href="#cat-${cat}" class="px-4 py-2 rounded-xl text-xs font-bold tracking-wide transition-all whitespace-nowrap ${i === 0 ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 border border-slate-800 text-slate-400'}">
+                    ${cat}
+                </a>
+            `).join('');
+
+            barraCategorias.querySelectorAll('a').forEach(btn => {
+                btn.onclick = () => {
+                    barraCategorias.querySelectorAll('a').forEach(b => b.className = "px-4 py-2 rounded-xl text-xs font-bold tracking-wide transition-all whitespace-nowrap bg-slate-900 border border-slate-800 text-slate-400");
+                    btn.className = "px-4 py-2 rounded-xl text-xs font-bold tracking-wide transition-all whitespace-nowrap bg-amber-500 text-slate-950";
+                }
+            });
+
+            const contenedorMenu = document.getElementById('contenedor-menu');
+            contenedorMenu.innerHTML = categoriasUnicas.map(cat => {
+                const platosDeCategoria = productos.filter(p => p.categoria === cat);
+                return `
+                    <div id="cat-${cat}" class="space-y-3 scroll-mt-24">
+                        <h2 class="text-sm font-black text-slate-400 tracking-wider uppercase pl-1 flex items-center gap-1.5">
+                            <span class="w-1.5 h-3 bg-amber-500 rounded-sm"></span> ${cat}
+                        </h2>
+                        <div class="grid gap-3">
+                            ${platosDeCategoria.map(p => `
+                                <div class="glass border border-slate-900 rounded-2xl p-3 flex gap-3 items-center hover:border-slate-800/80 transition-all duration-300 relative group overflow-hidden">
+                                    <img src="${p.foto}" class="w-20 h-20 object-cover rounded-xl bg-slate-950 flex-shrink-0">
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="font-bold text-sm text-slate-100 truncate">${p.nombre}</h3>
+                                        <p class="text-xs text-slate-400 line-clamp-2 mt-0.5 font-light">${p.descripcion || 'Sin descripción'}</p>
+                                        <p class="text-sm text-amber-400 font-extrabold mt-1.5">$${p.precio}</p>
+                                    </div>
+                                    <div class="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-xl p-1 self-end">
+                                        <button onclick="modificarCantidad(${p.id}, -1)" class="w-7 h-7 rounded-lg text-slate-400 hover:text-white flex items-center justify-center">
+                                            <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                        <span id="cant-${p.id}" class="text-xs font-bold text-slate-200 px-1 w-4 text-center">0</span>
+                                        <button onclick="modificarCantidad(${p.id}, 1)" class="w-7 h-7 rounded-lg bg-amber-600/10 text-amber-500 hover:text-white flex items-center justify-center">
+                                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function modificarCantidad(id, cambio) {
+            if (!carrito[id]) carrito[id] = 0;
+            carrito[id] += cambio;
+
+            if (carrito[id] <= 0) {
+                delete carrito[id];
+                document.getElementById(`cant-${id}`).innerText = 0;
+            } else {
+                document.getElementById(`cant-${id}`).innerText = carrito[id];
+            }
+            actualizarInterfazCarrito();
+            if (!document.getElementById('modal-carrito').classList.contains('hidden')) {
+                construirListaModal();
+            }
+        }
+
+        function actualizarInterfazCarrito() {
+            let totalItems = 0;
+            let precioTotal = 0;
+
+            for (const id in carrito) {
+                const producto = tiendaDatos.productos.find(p => p.id == id);
+                if (producto) {
+                    totalItems += carrito[id];
+                    precioTotal += producto.precio * carrito[id];
+                }
+            }
+
+            const panel = document.getElementById('carrito-flotante');
+            if (totalItems > 0) {
+                document.getElementById('carro-cantidad').innerText = totalItems;
+                document.getElementById('carro-total').innerText = `$${precioTotal}`;
+                panel.classList.remove('translate-y-24', 'opacity-0');
+                panel.classList.add('translate-y-0', 'opacity-100');
+            } else {
+                panel.classList.remove('translate-y-0', 'opacity-100');
+                panel.classList.add('translate-y-24', 'opacity-0');
+                cerrarModalCarrito();
+            }
+        }
+
+        function abrirModalCarrito() {
+            construirListaModal();
+            document.getElementById('modal-carrito').classList.remove('hidden');
+        }
+
+        function cerrarModalCarrito() {
+            document.getElementById('modal-carrito').classList.add('hidden');
+        }
+
+        function construirListaModal() {
+            const lista = document.getElementById('carrito-detalles-lista');
+            let subtotal = 0;
+            let html = '';
+
+            for (const id in carrito) {
+                const p = tiendaDatos.productos.find(x => x.id == id);
+                if (!p) continue;
+                const totalPlato = p.precio * carrito[id];
+                subtotal += totalPlato;
+
+                html += `
+                    <div class="flex items-center justify-between bg-slate-950/40 border border-slate-800/60 p-3 rounded-xl">
+                        <div class="min-w-0 flex-1 pr-2">
+                            <h4 class="font-bold text-xs text-white truncate">${p.nombre}</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5">${carrito[id]} x $${p.precio} = <span class="text-amber-400 font-bold">$${totalPlato}</span></p>
+                        </div>
+                        <div class="flex items-center gap-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+                            <button onclick="modificarCantidad(${p.id}, -1)" class="w-6 h-6 text-slate-400 hover:text-white flex items-center justify-center"><i data-lucide="minus" class="w-3 h-3"></i></button>
+                            <span class="text-xs font-bold text-slate-300 px-1">${carrito[id]}</span>
+                            <button onclick="modificarCantidad(${p.id}, 1)" class="w-6 h-6 text-amber-500 flex items-center justify-center"><i data-lucide="plus" class="w-3 h-3"></i></button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            lista.innerHTML = html || '<p class="text-xs text-slate-500 text-center py-4">El carrito está vacío</p>';
+            document.getElementById('modal-subtotal').innerText = `$${subtotal}`;
+            document.getElementById('modal-total').innerText = `$${subtotal}`;
+            lucide.createIcons();
+        }
+
+        function setMetodo(tipo) {
+            metodoEntrega = tipo;
+            const bDel = document.getElementById('btn-delivery');
+            const bRet = document.getElementById('btn-retiro');
+            const camposDir = document.getElementById('campos-direccion');
+
+            if (tipo === 'delivery') {
+                bDel.className = "py-2.5 rounded-lg text-xs font-bold transition-all bg-amber-600 text-white shadow-lg";
+                bRet.className = "py-2.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-slate-200";
+                camposDir.classList.remove('hidden');
+            } else {
+                bRet.className = "py-2.5 rounded-lg text-xs font-bold transition-all bg-amber-600 text-white shadow-lg";
+                bDel.className = "py-2.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-slate-200";
+                camposDir.classList.add('hidden');
+            }
+        }
+
+        function enviarPedido() {
+            const nombre = document.getElementById('order-nombre').value.trim();
+            const direccion = document.getElementById('order-direccion').value.trim();
+            const detalles = document.getElementById('order-detalles').value.trim();
+            const pago = document.getElementById('order-pago').value;
+
+            if (!nombre) return alert('Por favor, ingresa tu nombre.');
+            if (metodoEntrega === 'delivery' && !direccion) return alert('Por favor, indica tu dirección de envío.');
+
+            let texto = `*Nuevo Pedido - ${tiendaDatos.perfil.nombre}*\n\n`;
+            texto += `👤 *Cliente:* ${nombre}\n`;
+            texto += `🛵 *Tipo:* ${metodoEntrega === 'delivery' ? 'Envío a domicilio' : 'Retiro en el local'}\n`;
+            if (metodoEntrega === 'delivery') {
+                texto += `📍 *Dirección:* ${direccion}\n`;
+                if(detalles) texto += `💬 *Notas:* ${detalles}\n`;
+            }
+            texto += `💳 *Pago:* ${pago}\n\n`;
+            texto += `🛒 *Detalle del Pedido:*\n`;
+
+            let subtotal = 0;
+            for (const id in carrito) {
+                const prod = tiendaDatos.productos.find(p => p.id == id);
+                if (prod) {
+                    const sub = prod.precio * carrito[id];
+                    subtotal += sub;
+                    texto += `• ${carrito[id]}x ${prod.nombre} -> *$${sub}*\n`;
+                }
+            }
+
+            texto += `\n💰 *TOTAL: $${subtotal}*`;
+
+            if (pago.toLowerCase().includes('mercado') || pago.toLowerCase().includes('transferencia') || pago.toLowerCase().includes('bancaria')) {
+                if (tiendaDatos.perfil.alias || tiendaDatos.perfil.cvu) {
+                    texto += `\n\n------------------------------\n📌 *Datos de Transferencia:*\n`;
+                    if(tiendaDatos.perfil.alias) texto += `• *Alias:* ${tiendaDatos.perfil.alias}\n`;
+                    if(tiendaDatos.perfil.cvu) texto += `• *CVU:* ${tiendaDatos.perfil.cvu}\n`;
+                    texto += `_(Por favor, envía el comprobante por este medio)_`;
+                }
+            }
+
+            const url = `https://api.whatsapp.com/send?phone=${tiendaDatos.perfil.whatsapp}&text=${encodeURIComponent(texto)}`;
+            window.open(url, '_blank');
+        }
+
+        inicializar();
+    </script>
+</body>
+</html>
