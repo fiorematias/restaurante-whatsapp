@@ -3,245 +3,212 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel Administrador Elite v2</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>Panel de Control - Sistema Gastronómico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-principal: #f4f7f6;
+            --color-tarjeta: #ffffff;
+            --texto: #2d3748;
+            --primario: #4a90e2;
+            --exito: #2ecc71;
+            --peligro: #e74c3c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-principal); color: var(--texto); padding: 20px; }
+        .contenedor { max-width: 1200px; margin: 0 auto; }
+        
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; }
+        h1 { font-weight: 700; color: #1a202c; }
+
+        /* DETALLES DE TURNO Y CAJA (PRIMER NIVEL) */
+        .resumen-turno { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .tarjeta-control { background: var(--color-tarjeta); padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: center; }
+        .tarjeta-control h3 { font-size: 0.9rem; text-transform: uppercase; color: #718096; margin-bottom: 5px; }
+        .tarjeta-control p { font-size: 2rem; font-weight: 700; color: #1a202c; }
+        .tarjeta-control .btn-cierre { margin-top: 10px; background-color: var(--peligro); color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .tarjeta-control .btn-cierre:hover { opacity: 0.9; }
+
+        /* FORMULARIOS Y TABLAS */
+        .seccion-paneles { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .bloque { background: var(--color-tarjeta); padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .bloque h2 { margin-bottom: 20px; font-size: 1.3rem; border-left: 4px solid var(--primario); padding-left: 10px; }
+        
+        .grupo-form { margin-bottom: 15px; }
+        .grupo-form label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
+        .grupo-form input, .grupo-form textarea, .grupo-form select { width: 100%; padding: 10px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 0.9rem; }
+        
+        .btn-primario { width: 100%; background-color: var(--primario); color: white; border: none; padding: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 1rem; transition: 0.3s; }
+        .btn-primario:hover { opacity: 0.9; }
+
+        /* LISTADO DE PRODUCTOS */
+        .lista-productos { margin-top: 20px; max-height: 400px; overflow-y: auto; }
+        .item-producto { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        .item-producto:last-child { border: none; }
+        .info-prod h4 { font-weight: 600; }
+        .info-prod span { color: var(--exito); font-weight: 700; font-size: 0.9rem; }
+        .acciones-prod button { background: none; border: none; color: var(--peligro); cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    </style>
 </head>
-<body class="bg-slate-950 text-slate-100 p-4 font-sans max-w-xl mx-auto pb-24">
+<body>
 
-    <h1 class="text-2xl font-bold my-6 text-amber-500 tracking-tight flex items-center gap-2">
-        <i data-lucide="sliders"></i> Panel de Control Pro
-    </h1>
+<div class="contenedor">
+    <header>
+        <h1>Panel de Control Neutro</h1>
+        <span style="color: #718096; font-weight: 600;">Estado: En línea</span>
+    </header>
 
-    <!-- Formulario Configuración General y Redes -->
-    <div class="bg-slate-900 p-5 rounded-2xl mb-6 border border-slate-800 shadow-xl">
-        <h2 class="text-base font-bold mb-4 text-white flex items-center gap-2">
-            <i data-lucide="store" class="w-4 h-4 text-amber-500"></i> Configuración del Negocio
-        </h2>
-        <form id="form-perfil" class="space-y-4">
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs text-slate-400 mb-1">Nombre Comercial</label>
-                    <input type="text" name="nombre" id="input-nombre" class="w-full bg-slate-800 p-3 rounded-xl text-sm border border-slate-700 text-white focus:outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs text-slate-400 mb-1">WhatsApp</label>
-                    <input type="text" name="whatsapp" id="input-wp" class="w-full bg-slate-800 p-3 rounded-xl text-sm border border-slate-700 text-white focus:outline-none">
-                </div>
-            </div>
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs text-slate-400 mb-1">Alias Bancario / MP</label>
-                    <input type="text" name="alias" id="input-alias" class="w-full bg-slate-800 p-3 rounded-xl text-sm border border-slate-700 text-white focus:outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs text-slate-400 mb-1">Número de CVU</label>
-                    <input type="text" name="cvu" id="input-cvu" class="w-full bg-slate-800 p-3 rounded-xl text-sm border border-slate-700 text-white focus:outline-none">
-                </div>
-            </div>
-
-            <!-- Enlaces de Redes Sociales -->
-            <div class="border-t border-slate-800 pt-3">
-                <h3 class="text-xs font-bold text-slate-400 mb-2 flex items-center gap-1"><i data-lucide="share-2" class="w-3 h-3"></i> Enlaces de Redes Sociales</h3>
-                <div class="space-y-2">
-                    <input type="text" name="instagram" id="input-ig" placeholder="Enlace de Instagram (https://instagram.com/...)" class="w-full bg-slate-800 p-3 rounded-xl text-xs border border-slate-700 text-white focus:outline-none">
-                    <input type="text" name="facebook" id="input-fb" placeholder="Enlace de Facebook (https://facebook.com/...)" class="w-full bg-slate-800 p-3 rounded-xl text-xs border border-slate-700 text-white focus:outline-none">
-                </div>
-            </div>
-
-            <div>
-                <label class="block text-xs text-slate-400 mb-1">Medios de Pago Adicionales (Separados por coma)</label>
-                <input type="text" name="mediosPago" id="input-pagos" class="w-full bg-slate-800 p-3 rounded-xl text-sm border border-slate-700 text-white focus:outline-none">
-            </div>
-            
-            <div class="grid grid-cols-2 gap-4 text-xs">
-                <div>
-                    <label class="block text-slate-400 mb-1">Foto Perfil</label>
-                    <input type="file" name="fotoPerfil" accept="image/*" class="w-full text-slate-500 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-800 file:text-slate-300">
-                </div>
-                <div>
-                    <label class="block text-slate-400 mb-1">Foto Portada</label>
-                    <input type="file" name="fotoPortada" accept="image/*" class="w-full text-slate-500 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-800 file:text-slate-300">
-                </div>
-            </div>
-
-            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-500 p-3 rounded-xl font-bold text-sm transition-all text-white">
-                Guardar Configuración General
-            </button>
-        </form>
-    </div>
-
-    <!-- Formulario Crear Producto con Categorías -->
-    <div class="bg-slate-900 p-5 rounded-2xl mb-6 border border-slate-800 shadow-xl">
-        <h2 class="text-base font-bold mb-4 text-white flex items-center gap-2">
-            <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-500"></i> Añadir Nuevo Menú
-        </h2>
-        <form id="form-producto" class="space-y-4">
-            <input type="text" name="nombre" placeholder="Nombre del plato" required class="w-full bg-slate-800 p-3 rounded-xl text-sm border border-slate-700 text-white focus:outline-none">
-            
-            <div class="grid grid-cols-2 gap-4">
-                <input type="number" name="precio" placeholder="Precio ($)" required class="w-full bg-slate-800 p-3 rounded-xl text-sm border border-slate-700 text-white focus:outline-none">
-                
-                <select name="categoria" required class="w-full bg-slate-800 p-3 rounded-xl text-sm border border-slate-700 text-slate-300 focus:outline-none">
-                    <option value="Hamburguesas">Hamburguesas</option>
-                    <option value="Pizzas">Pizzas</option>
-                    <option value="Bebidas">Bebidas</option>
-                    <option value="Postres">Postres</option>
-                    <option value="Otros">Otros</option>
-                </select>
-            </div>
-
-            <textarea name="descripcion" placeholder="Descripción de los ingredientes..." class="w-full bg-slate-800 p-3 rounded-xl text-sm border border-slate-700 text-white focus:outline-none" rows="2"></textarea>
-            <div>
-                <input type="file" name="fotoProducto" accept="image/*" class="w-full text-xs text-slate-400 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-slate-800 file:text-slate-200">
-            </div>
-            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 p-3 rounded-xl font-bold text-sm transition-all text-white">
-                Publicar en Menú
-            </button>
-        </form>
-    </div>
-
-    <!-- Menús Publicados -->
-    <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-xl">
-        <h2 class="text-base font-bold mb-4 text-white flex items-center gap-2">
-            <i data-lucide="utensils" class="w-4 h-4 text-amber-500"></i> Menús Publicados
-        </h2>
-        <div id="gestion-productos" class="space-y-3"></div>
-    </div>
-
-    <!-- VENTANA POP-UP FLOTANTE PARA EDITAR -->
-    <div id="modal-editar" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl w-full max-w-md space-y-4">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-                <h3 class="font-bold text-lg text-white flex items-center gap-1"><i data-lucide="pencil" class="w-4 h-4 text-amber-500"></i> Editar Menú</h3>
-                <button onclick="cerrarModal()" class="text-slate-400 hover:text-white"><i data-lucide="x"></i></button>
-            </div>
-            <form id="form-editar" class="space-y-4">
-                <input type="hidden" id="edit-id">
-                <div>
-                    <label class="block text-xs text-slate-400 mb-1">Nombre del Plato</label>
-                    <input type="text" id="edit-nombre" name="nombre" class="w-full bg-slate-800 p-3 rounded-xl text-sm border border-slate-700 text-white focus:outline-none">
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs text-slate-400 mb-1">Precio ($)</label>
-                        <input type="number" id="edit-precio" name="precio" class="w-full bg-slate-800 p-3 rounded-xl text-sm border border-slate-700 text-white focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs text-slate-400 mb-1">Categoría</label>
-                        <select id="edit-categoria" name="categoria" class="w-full bg-slate-800 p-3 rounded-xl text-sm border border-slate-700 text-slate-300 focus:outline-none">
-                            <option value="Hamburguesas">Hamburguesas</option>
-                            <option value="Pizzas">Pizzas</option>
-                            <option value="Bebidas">Bebidas</option>
-                            <option value="Postres">Postres</option>
-                            <option value="Otros">Otros</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs text-slate-400 mb-1">Descripción</label>
-                    <textarea id="edit-descripcion" name="descripcion" class="w-full bg-slate-800 p-3 rounded-xl text-sm border border-slate-700 text-white focus:outline-none" rows="2"></textarea>
-                </div>
-                <div>
-                    <label class="block text-xs text-slate-400 mb-1">Cambiar Foto (Opcional)</label>
-                    <input type="file" name="fotoProducto" accept="image/*" class="w-full text-xs text-slate-500 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-slate-800 file:text-white">
-                </div>
-                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-500 p-3 rounded-xl font-bold text-sm transition-all text-white">
-                    Actualizar Cambios
-                </button>
-            </form>
+    <div class="resumen-turno">
+        <div class="tarjeta-control">
+            <h3>Pedidos del Turno</h3>
+            <p id="contador-pedidos">0</p>
+        </div>
+        <div class="tarjeta-control">
+            <h3>Total Vendido (Turno)</h3>
+            <p id="total-caja">$0.00</p>
+        </div>
+        <div class="tarjeta-control">
+            <h3>Acciones de Caja</h3>
+            <button class="btn-cierre" onclick="cerrarTurno()">Cerrar Turno / Resetear Caja</button>
         </div>
     </div>
 
-    <script>
-        let todosLosProductos = [];
+    <div class="seccion-paneles">
+        <div class="bloque">
+            <h2>Agregar / Modificar Plato</h2>
+            <form id="form-producto" enctype="multipart/form-data">
+                <div class="grupo-form">
+                    <label>Nombre del Plato / Producto</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ej: Milanesa con Papas Fritas">
+                </div>
+                <div class="grupo-form">
+                    <label>Precio ($)</label>
+                    <input type="number" step="0.01" id="precio" name="precio" required placeholder="Ej: 4500">
+                </div>
+                <div class="grupo-form">
+                    <label>Categoría</label>
+                    <select id="categoria" name="categoria">
+                        <option value="Menu">Menú Principal</option>
+                        <option value="Bebidas">Bebidas</option>
+                        <option value="Postres">Postres</option>
+                        <option value="Promos">Promociones</option>
+                    </select>
+                </div>
+                <div class="grupo-form">
+                    <label>Descripción</label>
+                    <textarea id="descripcion" name="descripcion" rows="3" placeholder="Detalle de los ingredientes..."></textarea>
+                </div>
+                <div class="grupo-form">
+                    <label>Foto del Producto</label>
+                    <input type="file" id="fotoProducto" name="fotoProducto" accept="image/*">
+                </div>
+                <button type="submit" class="btn-primario">Guardar Producto</button>
+            </form>
+        </div>
 
-        async function cargar() {
-            const res = await fetch('/api/datos'); 
-            const d = await res.json();
-            todosLosProductos = d.productos;
-            
-            document.getElementById('input-nombre').value = d.perfil.nombre || '';
-            document.getElementById('input-wp').value = d.perfil.whatsapp || '';
-            document.getElementById('input-alias').value = d.perfil.alias || '';
-            document.getElementById('input-cvu').value = d.perfil.cvu || '';
-            document.getElementById('input-ig').value = d.perfil.instagram || '';
-            document.getElementById('input-fb').value = d.perfil.facebook || '';
-            document.getElementById('input-pagos').value = d.mediosPago ? d.mediosPago.join(', ') : '';
+        <div class="bloque">
+            <h2>Mis Productos y Menús</h2>
+            <div class="lista-productos" id="contenedor-productos">
+                </div>
+        </div>
+    </div>
+</div>
 
-            const lista = document.getElementById('gestion-productos');
-            if (d.productos.length === 0) {
-                lista.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">No hay menús guardados.</p>';
-            } else {
-                lista.innerHTML = d.productos.map(p => `
-                    <div class="flex items-center justify-between p-3 bg-slate-800/50 rounded-xl border border-slate-800">
-                        <div class="flex items-center gap-3">
-                            <img src="${p.foto}" class="w-12 h-12 object-cover rounded-lg bg-slate-950">
-                            <div>
-                                <h4 class="font-bold text-sm text-slate-200">${p.nombre}</h4>
-                                <p class="text-xs text-slate-400"><span class="text-amber-500 font-medium">$${p.precio}</span> | ${p.categoria || 'Otros'}</p>
-                            </div>
+<script>
+    // CARGAR DATOS DEL REPORTES DE CAJA Y TURNOS
+    async function cargarReporteTurno() {
+        try {
+            const res = await fetch('/api/turno/reporte');
+            const data = await res.json();
+            document.getElementById('contador-pedidos').innerText = data.cantidadPedidos;
+            document.getElementById('total-caja').innerText = `$${data.totalCaja.toFixed(2)}`;
+        } catch (err) {
+            console.error("Error al cargar reporte:", err);
+        }
+    }
+
+    // CARGAR PRODUCTOS EN LA LISTA
+    async function cargarProductos() {
+        try {
+            const res = await fetch('/api/productos');
+            const productos = await res.json();
+            const contenedor = document.getElementById('contenedor-productos');
+            contenedor.innerHTML = '';
+
+            productos.forEach(p => {
+                contenedor.innerHTML += `
+                    <div class="item-producto">
+                        <div class="info-prod">
+                            <h4>${p.nombre} [${p.categoria}]</h4>
+                            <span>$${parseFloat(p.precio).toFixed(2)}</span>
                         </div>
-                        <div class="flex gap-2">
-                            <button onclick="abrirModalEditar(${p.id})" class="p-2 bg-amber-950/40 hover:bg-amber-600 text-amber-400 hover:text-white rounded-xl transition-all">
-                                <i data-lucide="pencil" class="w-4 h-4"></i>
-                            </button>
-                            <button onclick="borrarProducto(${p.id})" class="p-2 bg-red-950/40 hover:bg-red-600 text-red-400 hover:text-white rounded-xl transition-all">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
+                        <div class="acciones-prod">
+                            <button onclick="eliminarProducto(${p.id})">Eliminar</button>
                         </div>
                     </div>
-                `).join('');
+                `;
+            });
+        } catch (err) {
+            console.error("Error al cargar productos:", err);
+        }
+    }
+
+    // GUARDAR O EDITAR PRODUCTO
+    document.getElementById('form-producto').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+
+        try {
+            const res = await fetch('/api/productos', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+            if(data.success) {
+                alert("¡Producto guardado con éxito!");
+                e.target.reset();
+                cargarProductos();
             }
-            lucide.createIcons();
+        } catch (err) {
+            alert("Error al guardar producto");
         }
+    });
 
-        function abrirModalEditar(id) {
-            const p = todosLosProductos.find(x => x.id === id);
-            if (!p) return;
-            document.getElementById('edit-id').value = p.id;
-            document.getElementById('edit-nombre').value = p.nombre;
-            document.getElementById('edit-precio').value = p.precio;
-            document.getElementById('edit-categoria').value = p.categoria || 'Otros';
-            document.getElementById('edit-descripcion').value = p.descripcion || '';
-            document.getElementById('modal-editar').classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function cerrarModal() {
-            document.getElementById('modal-editar').classList.add('hidden');
-        }
-
-        document.getElementById('form-editar').onsubmit = async (e) => {
-            e.preventDefault();
-            const id = document.getElementById('edit-id').value;
-            await fetch(`/api/productos/${id}`, { method: 'PUT', body: new FormData(e.target) });
-            cerrarModal();
-            cargar();
-        };
-
-        document.getElementById('form-perfil').onsubmit = async (e) => {
-            e.preventDefault();
-            await fetch('/api/perfil', { method: 'POST', body: new FormData(e.target) });
-            alert('¡Configuración guardada!'); 
-            location.reload();
-        };
-
-        document.getElementById('form-producto').onsubmit = async (e) => {
-            e.preventDefault();
-            await fetch('/api/productos', { method: 'POST', body: new FormData(e.target) });
-            e.target.reset();
-            cargar();
-        };
-
-        async function borrarProducto(id) {
-            if (confirm('¿Seguro que quieres borrar este plato?')) {
-                await fetch(`/api/productos/${id}`, { method: 'DELETE' });
-                cargar();
+    // ELIMINAR PRODUCTO
+    async function eliminarProducto(id) {
+        if(!confirm("¿Seguro que querés eliminar este producto?")) return;
+        try {
+            const res = await fetch(`/api/productos/${id}`, { method: 'DELETE' });
+            const data = await res.json();
+            if(data.success) {
+                cargarProductos();
             }
+        } catch (err) {
+            console.error(err);
         }
+    }
 
-        cargar();
-    </script>
+    // CIERRE DE TURNO (RESET DE CAJA)
+    async function cerrarTurno() {
+        if(!confirm("¿Estás seguro de cerrar el turno? La caja volverá a $0 y los pedidos se archivarán.")) return;
+        try {
+            const res = await fetch('/api/turno/cierre', { method: 'POST' });
+            const data = await res.json();
+            if(data.success) {
+                alert(data.message);
+                cargarReporteTurno();
+            }
+        } catch (err) {
+            alert("Error al cerrar el turno");
+        }
+    }
+
+    // Inicializar datos al cargar la página
+    cargarReporteTurno();
+    cargarProductos();
+    // Auto-actualizar la caja cada 30 segundos de forma limpia
+    setInterval(cargarReporteTurno, 30000);
+</script>
 </body>
 </html>
